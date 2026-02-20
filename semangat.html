@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat ya!!!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to right top, #ff9a9e, #fad0c4, #fad0c4);
+            font-family: 'Nunito', sans-serif;
+            color: #333;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff6f61;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        .buttons {
+            margin-top: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        #btnYa {
+            background-color: #ff6f61;
+            color: white;
+            margin-right: 15px;
+        }
+        #btnYa:hover {
+            background-color: #ff8c82;
+            transform: translateY(-3px);
+        }
+        #btnGamau {
+            background-color: #f7e1e1;
+            color: #777;
+            position: absolute;
+            left: calc(50% + 50px);
+            transform: translateX(-50%);
+        }
+
+        /* Pop-up Styles */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.5s;
+        }
+        .popup.show {
+            visibility: visible;
+            opacity: 1;
+        }
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            transform: scale(0.8);
+            transition: 0.3s;
+        }
+        .popup.show .popup-content { transform: scale(1); }
+        
+        #angryPopup { background-color: rgba(255, 82, 82, 0.8); }
+        #thankYouPopup { background-color: rgba(0, 0, 0, 0.7); }
+
+        .decoration {
+            position: absolute;
+            opacity: 0.5;
+            animation: float 6s infinite;
+        }
+        @keyframes float {
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="https://www.bensound.com/bensound-music/bensound-happy.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdXo4am9ueXlzZ3Z4anhueGZ4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/H67pUf08H-lI5oFzN3/giphy.gif" width="180">
+        
+        <h1>kak ete...</h1>
+        <p>Kasihan lambung lu ! <br>Ayo makan sedikit aja, biar energi lu kembali dan sehat selalu.</p>
+        
+        <div class="buttons">
+            <button id="btnYa">Iya, gw makan!</button>
+            <button id="btnGamau">Gak mau ah...</button>
+        </div>
+    </div>
+
+    <div id="angryPopup" class="popup">
+        <div class="popup-content">
+            <h2 style="font-size: 3rem;">😠</h2>
+            <h2 style="color: #d32f2f;">Ayo dong, jangan gitu!</h2>
+            <p>Ayo pilih mau makan buat EPOS! <br>Jangan buat lambung lu sedih dong...</p>
+            <button onclick="closePopup('angryPopup')" style="background: #d32f2f; color: white;">Baiklah...</button>
+        </div>
+    </div>
+
+    <div id="thankYouPopup" class="popup">
+        <div class="popup-content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmtpZzJ0b3c1bTJ0aXJpOGV3c3A0aTZlcnF2Zm5nbW8xdzQ3Z2F1OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9Ibxxvbat2/giphy.gif" width="100">
+            <h2 style="color: #4CAF50;">Yeay! Makasih banyak!</h2>
+            <p>Pinter banget! Inget harus buat EPOS!!! <br>Kabari gw kalau lu udah selesai makan ya!</p>
+            <button onclick="closePopup('thankYouPopup')" style="background: #4CAF50; color: white;">Oke!</button>
+        </div>
+    </div>
+
+    <script>
+        const btnGamau = document.getElementById('btnGamau');
+        const btnYa = document.getElementById('btnYa');
+        const mainGif = document.getElementById('mainGif');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+
+        // Mainkan musik
+        window.addEventListener('load', () => {
+            backgroundMusic.volume = 0.3;
+            backgroundMusic.play().catch(() => {});
+        });
+
+
+        // Klik Gak Mau muncul pop-up marah
+        btnGamau.addEventListener('click', () => {
+            document.getElementById('angryPopup').classList.add('show');
+        });
+
+        // Klik Ya muncul pop-up sukses
+        btnYa.addEventListener('click', () => {
+            mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzcyZ3F4aTh2N2V4cmN5cTgzYjZrdmxoOG1oc3h6NmlsaHhjd2NqZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9Ibxxvbat2/giphy.gif";
+            document.getElementById('thankYouPopup').classList.add('show');
+        });
+
+        function closePopup(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+    </script>
+</body>
+</html>
